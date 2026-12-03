@@ -18,14 +18,27 @@ Based on Semelak, Zeida, Foglia & Estrin, J. Chem. Theory Comput. (2023).
 
 ## Installation
 
-Copy both folders into a pDynamo3 tree, keeping the layout:
+The package runs on a pDynamo3 tree. Install it into one with the included
+script (it copies both folders and, with `--check`, runs a quick test):
+
+```bash
+# with the pDynamo3 environment variables already set (PDYNAMO3_HOME, PDYNAMO3_PARAMETERS,
+# PDYNAMO3_SCRATCH, PYTHONPATH)
+python3 install_pyfeneb.py /path/to/pDynamo3 --check
+```
+
+The script installs into:
 
 ```
-pDynamo3/addOns/pyFENEB/             <- addOns/pyFENEB
-pDynamo3/examples/addOns/pyFENEB/    <- examples/addOns/pyFENEB
+<pDynamo3>/addOns/pyFENEB/             <- addOns/pyFENEB
+<pDynamo3>/examples/addOns/pyFENEB/    <- examples/addOns/pyFENEB
 ```
 
-The EasyHybrid repository uses this package as a submodule of `pdynamo3-eh`.
+Files of the same names in those folders are replaced; nothing else in the tree is touched.
+The `--check` run takes about one minute and prints a barrier of about 88 kJ/mol
+(values change with the random seed; the example is converged when the window criterion is met).
+
+The EasyHybrid repository uses this package from `src/pdynamo3-eh`.
 
 ## License
 
@@ -33,5 +46,5 @@ GPL-3.0-or-later (see `LICENSE`), the same license as pDynamo3 and EasyHybrid.
 
 ## Status
 
-Under development. The cyclohexane and alanine (vacuum) examples run; the FENEB
-run in solution is not yet validated for production (see the examples README).
+Version 0.1.0. The cyclohexane and alanine (vacuum) examples run; the FENEB run in
+solution is not yet validated for production (see the examples README).
