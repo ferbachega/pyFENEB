@@ -1,0 +1,14 @@
+Third-party input data
+======================
+
+examples/addOns/pyFENEB/data/alad_vacuum/amber_tutorial/
+  AMBER input files (topology, coordinates, MD and FENEB input templates) for
+  alanine dipeptide in vacuo. Derived from the FENEB tutorial of the MALBECC
+  group (Semelak, Zeida, Foglia & Estrin; https://github.com/MALBECC/feneb).
+  The upstream repository does not state a license. The authors of that work
+  are members of this project, and they authorized the redistribution of these
+  files with pyFENEB (stated by the project lead, 2026-12-03). Written
+  confirmation from the authors is still advisable before a public release.
+
+All other files in this repository were written for pyFENEB and are covered by
+the license in LICENSE (GPL-3.0-or-later).
