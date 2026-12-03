@@ -28,6 +28,10 @@ cd $PDYNAMO3_HOME/examples/addOns/pyFENEB
 python3 -u FENEBCyclohexane.py
 ```
 
+The FENEB runs print one line per iteration to the terminal while they go on
+(max force, averaged force, displacement, free energies). The same lines go to
+`output.log`. To silence the terminal, set `progress=False` in the script.
+
 Input files are read from `data/`. Generated files go to
 `$PDYNAMO3_SCRATCH/examples-3.1.2/addOns/pyFENEB/generatedFiles/<folder>/`
 (`outPath` in `Definitions.py`). Each script writes its own `output.log`.
@@ -102,6 +106,13 @@ Run the build step first.
   iteration had completed after about 1.5 h, so the 100-iteration protocol is
   impractical on one workstation. Run it on a cluster, or reduce
   `--production-ps` and `--iterations` first.
+
+## Run order at a glance
+
+1. Cyclohexane: `FENEBCyclohexane.py`, then `FENEBCyclohexaneHarmonic.py` (reference, not validated).
+2. Alanine in vacuo: `FENEBALADVacuumDefault.py`, then `FENEBALADVacuumBarrier.py`.
+   Independent: `FENEBALADVacuumPaper.py`, `FENEBALADVacuumExtremes.py`.
+3. Alanine in water: `FENEBALADSolutionBuild.py`, then `FENEBALADSolution.py` (not validated).
 
 ## Notes
 
