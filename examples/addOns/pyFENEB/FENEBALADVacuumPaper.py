@@ -119,7 +119,7 @@ def _Endpoint(job):
     log = TextLogFileWriter.WithOptions(path=os.path.join(out, "endpoint_{}.log".format(name.split("_")[0])))
     log.Header()
     result = FENEB_OptimizeEndpoint(system, [tether], tether.ValueFromCoordinates(start), startCoordinates=start,
-                                     seed=seed, endpointIndex=endpointIndex, maxIterations=60, productionSteps=int(1000 * args.endpoint_production_ps),
+                                     seed=seed, endpointIndex=endpointIndex, progress=True, maxIterations=60, productionSteps=int(1000 * args.endpoint_production_ps),
                                      forceTolerance=2.5 * KCAL, forceMetric=args.force_metric,
                                      stepRule=MalbeccStepRule if args.step_rule == "code" else PaperStepRule, log=log, **MD)
     log.Footer(); log.Close()
@@ -170,7 +170,7 @@ if __name__ == "__main__":
     system = BuildSystem()
     system.coordinates3 = Clone(reactant["coordinates3"])
     tether = Tether(args.kref_band, reactant["coordinates3"])
-    report = FENEB_Optimize(system, [tether], images, initialCoordinates=initialCoordinates,
+    report = FENEB_Optimize(system, [tether], images, progress=True, initialCoordinates=initialCoordinates,
                              maxIterations=args.iterations, productionSteps=int(1000 * args.production_ps),
                              optimizer="paper", seed=seed, tangent=args.tangent, forceMetric=args.force_metric, alignImages=args.align_images,
                              projection=args.projection,

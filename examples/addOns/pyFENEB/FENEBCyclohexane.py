@@ -51,7 +51,7 @@ images     = [ coordinate.ValueFromCoordinates(c) for c in initialCoordinates ]
 log = TextLogFileWriter.WithOptions(path=str(out / "output.log"))
 log.Header()
 
-report = FENEB_Optimize(system, [coordinate], images, initialCoordinates=initialCoordinates,
+report = FENEB_Optimize(system, [coordinate], images, progress=True, initialCoordinates=initialCoordinates,
                          maxIterations=MAXIT, equilibrationSteps=1000, productionSteps=10000,
                          timeStep=0.001, temperature=300.0, collisionFrequency=25.0,
                          springForceConstant=300.0, forceTolerance=1.5,

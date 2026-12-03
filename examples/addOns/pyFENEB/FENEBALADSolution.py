@@ -111,7 +111,7 @@ def _Endpoint(job):
     log = TextLogFileWriter.WithOptions(path=os.path.join(out, "endpoint_{}.log".format(name)))
     log.Header()
     result = FENEB_OptimizeEndpoint(system, [tether], tether.ValueFromCoordinates(start3), startCoordinates=start3,
-                                    seed=seed, endpointIndex=endpointIndex, maxIterations=60,
+                                    seed=seed, endpointIndex=endpointIndex, progress=True, maxIterations=60,
                                     productionSteps=int(1000 * 5.0), forceTolerance=2.5 * KCAL,
                                     forceMetric="atom_max", stepRule=MalbeccStepRule, log=log, **MD)
     log.Footer(); log.Close()
@@ -167,7 +167,7 @@ if __name__ == "__main__":
 
     log.Paragraph("Protocol {}: {} images, {} iterations max, seed {}, collision {} ps-1.".format(
                   args.protocol, args.images, args.iterations, args.seed, MD["collisionFrequency"]))
-    report = FENEB_Optimize(system, [tether], images, initialCoordinates=initialCoordinates,
+    report = FENEB_Optimize(system, [tether], images, progress=True, initialCoordinates=initialCoordinates,
                             maxIterations=args.iterations, productionSteps=int(1000 * args.production_ps),
                             seed=seed, profileAveragingIterations=20,
                             restartFile=os.path.join(out, "feneb.restart"), trajectoryDirectory=out,

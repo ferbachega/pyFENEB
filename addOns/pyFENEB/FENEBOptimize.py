@@ -215,7 +215,8 @@ def _FlatMeans(coordinates, sampled, reference, periods):
 def FENEB_OptimizeEndpoint(system, coordinates, reference, startCoordinates=None, maxIterations=50,
                             equilibrationSteps=5000, productionSteps=5000, timeStep=0.001,
                             temperature=300.0, collisionFrequency=5.0, forceTolerance=2.5 * _KCAL,
-                            stepRule=PaperStepRule, log=logFile, seed=None, endpointIndex=0, forceMetric="atom_rms"):
+                            stepRule=PaperStepRule, log=logFile, seed=None, endpointIndex=0, forceMetric="atom_rms",
+                            progress=False):
     """Free-energy minimization of one band extreme, Semelak et al. 2023
     section 2.2.2: restrained MD at `reference`, mean <q> and gradient
     grad A(<q>) = -2k(<q> - q_ref) (pDynamo E = k dx^2), then
@@ -258,6 +259,9 @@ def FENEB_OptimizeEndpoint(system, coordinates, reference, startCoordinates=None
         if LogFileActive(log):
             log.Paragraph("FENEB endpoint iteration {:d}: |grad A|max ({}) = {:.4f} ({:.4f} kcal/(mol unit)), step = {:g}".format(
                 iteration, forceMetric, metric, metric / _KCAL, step))
+        if progress:
+            print("FENEB endpoint {:d} iteration {:d}: |grad A|max ({}) = {:.4f} ({:.4f} kcal/(mol unit)), step = {:g}".format(
+                endpointIndex, iteration, forceMetric, metric, metric / _KCAL, step), flush=True)
         if metric <= forceTolerance:
             converged = True
             break
@@ -346,7 +350,7 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
                     optimizer="fire", stepRule=PaperStepRule,
                     log=logFile, seed=None, forceMetric=None, resumeFrom=None,
                     spacingTolerance=0.0001, spacingIterations=1000, alignImages=False,
-                    projection="full"):
+                    projection="full", progress=False):
     """Optimize a FENEB band.
 
     system          -- a pMolecule.System with its MM/QC/NB model(s) already
@@ -509,6 +513,9 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
                   per-atom spring loop (step 0.001 per cycle;
                   spacingTolerance/spacingIterations as its maxdist/nscycle,
                   e.g. 0.001 and 50000).
+    progress   -- True prints one line per iteration (max force, averaged force,
+                  displacement, free energies) to the terminal while the run
+                  goes on. The same lines are always written to the log.
     alignImages -- superimpose every image on image 0 (Kabsch on the Cartesian
                   RCS atoms) before the run and after every band update,
                   moving its reference, structure and velocities rigidly
@@ -875,6 +882,9 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
                 if freeEnergies is not None:
                     line += ", max A = {:.2f}, A(end) = {:.2f}".format(float(numpy.max(freeEnergies)), float(freeEnergies[-1]))
                 log.Paragraph(line)
+            if progress:
+                # . Live view on the terminal (flushed at once); the log file is unchanged.
+                print(line, flush=True)
 
             if trajectoryDirectory is not None:
                 bandPaths = [ os.path.join(trajectoryDirectory, "band.ptGeo") ]

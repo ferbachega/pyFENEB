@@ -101,7 +101,7 @@ if __name__ == "__main__":
                   "{} iterations max, tolerance {} kJ/(mol A) over {} iterations, collision {} ps-1.".format(
                   args.seed, args.images, args.iterations, args.tolerance, args.window, args.collision))
 
-    report = FENEB_Optimize(system, [tether], images, initialCoordinates=initialCoordinates,
+    report = FENEB_Optimize(system, [tether], images, progress=True, initialCoordinates=initialCoordinates,
                             maxIterations=args.iterations, productionSteps=int(1000 * args.production_ps),
                             optimizer="fire", bandScheme="redistribute", tangent="improved", projection="full",
                             forceMetric="component_rms", alignImages=not args.no_align,
