@@ -11,7 +11,7 @@ pDynamo3's own solvation tools (the same steps as examples/aSmallProtein):
 
 Result: a solvated system of about 700 waters, written to
 outPath/alad_solution_build/alad_solvated_eq.pkl. It is the starting point of
-the FENEB runs in FENEBALADSolution.py.
+the FENEB runs in 08_alad_solution_feneb.py.
 
 Deviations from the paper's protocol (paper: 1469 waters, 100 ps heating and
 50 ps NPT): no periodic boundary and no NPT density relaxation, because the

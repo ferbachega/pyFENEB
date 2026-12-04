@@ -1,12 +1,12 @@
 ---
 Scripts:
-  - FENEBCyclohexane
+  - 01_cyclohexane_feneb
 Long Scripts:
-  - FENEBCyclohexaneHarmonic
-  - FENEBALADVacuumExtremes
-  - FENEBALADVacuumDefault
-  - FENEBALADVacuumPaper
-  - FENEBALADVacuumBarrier
-  - FENEBALADSolutionBuild
-  - FENEBALADSolution
+  - 02_cyclohexane_harmonic_reference
+  - 03_alad_vacuum_default
+  - 04_alad_vacuum_barrier
+  - 05_alad_vacuum_paper
+  - 06_alad_vacuum_extremes
+  - 07_alad_solution_build
+  - 08_alad_solution_feneb
 ...

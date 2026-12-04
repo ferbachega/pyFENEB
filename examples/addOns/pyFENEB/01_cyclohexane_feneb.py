@@ -16,7 +16,7 @@ The twist-boat endpoint is a true minimum of this force field (61.99 kJ/mol abov
 the chair minimum, unchanged by an unrestrained minimization).
 Note: the tether constant, the band scheme and the tolerance below were tuned
 for the former DYFF surface (barrier 57 kJ/mol); they are kept, but should be
-re-checked for OPLS (see FENEBCyclohexaneHarmonic.py).
+re-checked for OPLS (see 02_cyclohexane_harmonic_reference.py).
 
 Parameters you can change (below):
   MAXIT     maximum number of FENEB iterations.

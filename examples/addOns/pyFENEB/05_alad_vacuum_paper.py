@@ -43,7 +43,7 @@ of 4.9 / 5.3 kcal/(mol A) in the Fortran's metric -- the Fig. 4 value.
 Without alignment the band drifts rigidly and the
 barrier is biased high (10.73 / 9.48 / 8.21 for seeds 1-3).
 
-Usage: python FENEBALADVacuumPaper.py [--seed N] [--align-images] [--tag TEXT]
+Usage: python 05_alad_vacuum_paper.py [--seed N] [--align-images] [--tag TEXT]
 Output: outPath/paper<tag>/ (output.log, summary.pkl, feneb.restart, trajectories).
 """
 import argparse

@@ -49,7 +49,7 @@ def check(pdynamoHome):
     env["PYTHONPATH"] = pdynamoHome + os.pathsep + env.get("PYTHONPATH", "")
     probe = "import pBabel, pMolecule; from addOns.pyFENEB import FENEB_Optimize; print('import OK')"
     subprocess.run([sys.executable, "-c", probe], check=True, env=env)
-    example = os.path.join(pdynamoHome, "examples", "addOns", "pyFENEB", "FENEBCyclohexane.py")
+    example = os.path.join(pdynamoHome, "examples", "addOns", "pyFENEB", "01_cyclohexane_feneb.py")
     subprocess.run([sys.executable, "-u", example], check=True, env=env, cwd=os.path.dirname(example))
     print("check OK")
 

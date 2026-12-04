@@ -11,10 +11,10 @@ statistics. This script reads them back and reports:
     with its standard error (block bootstrap, FENEBAnalysis.ProfileStatistics).
 
 Parameters you can change (below):
-  RUN_FOLDER  the FENEB run to analyse: a folder written by FENEBALADVacuumDefault.py
-              or FENEBALADVacuumPaper.py. Default: the default protocol, seed 1.
+  RUN_FOLDER  the FENEB run to analyse: a folder written by 03_alad_vacuum_default.py
+              or 05_alad_vacuum_paper.py. Default: the default protocol, seed 1.
 
-Run after FENEBALADVacuumDefault.py. Output: printed to the log only.
+Run after 03_alad_vacuum_default.py. Output: printed to the log only.
 """
 import os
 

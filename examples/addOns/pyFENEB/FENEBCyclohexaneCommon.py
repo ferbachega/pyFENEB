@@ -1,6 +1,6 @@
 """Shared set-up for the cyclohexane chair -> twist-boat FENEB examples:
 system (OPLS-AA, bookSmallExamples), endpoints and initial band. Deterministic (minimizations
-only), so FENEBCyclohexane.py and FENEBCyclohexaneHarmonic.py see identical
+only), so 01_cyclohexane_feneb.py and 02_cyclohexane_harmonic_reference.py see identical
 structures.
 
 Why the twist-boat is NOT read from data/cyclohexane/cyclohexane_twistboat.xyz

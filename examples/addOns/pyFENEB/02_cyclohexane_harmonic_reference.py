@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Reference for FENEBCyclohexane.py, with the same force field (OPLS) and endpoints:
+"""Reference for 01_cyclohexane_feneb.py, with the same force field (OPLS) and endpoints:
 
   1. potential-energy NEB (pDynamo3 ChainOfStatesOptimizePath), then a Baker
      saddle refinement of its highest image -> transition state (TS);
@@ -21,7 +21,7 @@ and the harmonic numbers below are not a reference yet. The former DYFF values
 (TS 57.4, twist-boat 30.0 kJ/mol) no longer apply.
 
 Parameters you can change (below):
-  K_TETHER  tether force constant, kJ mol-1 A-2; keep it equal to FENEBCyclohexane.py.
+  K_TETHER  tether force constant, kJ mol-1 A-2; keep it equal to 01_cyclohexane_feneb.py.
   T         temperature, K.
 
 Output: outPath/reference (reference.log, neb_band.ptGeo).
@@ -40,7 +40,7 @@ from pSimulation.NormalModes import ModifyOption
 
 # . Parameters you can change.
 T         = 300.0
-K_TETHER  = 1000.0                 # . same as FENEBCyclohexane.py
+K_TETHER  = 1000.0                 # . same as 01_cyclohexane_feneb.py
 
 KT        = 8.314462618e-3 * T     # . kJ/mol
 HC_OVER_K = 1.4387769              # . cm K

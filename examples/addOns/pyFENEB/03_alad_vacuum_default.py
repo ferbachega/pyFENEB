@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """Case 1 (ALAD in vacuo) with the EasyHybrid DEFAULT FENEB settings, on the
-same AMBER system and RCS as FENEBALADVacuumPaper.py, so the two protocols
+same AMBER system and RCS as 05_alad_vacuum_paper.py, so the two protocols
 can be compared on identical physics.
 
 The defaults are those the FENEB window opens with (feneb_window.py):
@@ -23,7 +23,7 @@ The defaults are those the FENEB window opens with (feneb_window.py):
     a window of 10 iterations, up to 100 iterations (the paper's length);
     profile averaged over the last 20 iterations.
 
-Usage: python FENEBALADVacuumDefault.py --seed 1
+Usage: python 03_alad_vacuum_default.py --seed 1
 Output: outPath/easyhybrid_default_s<seed>/ (outPath is $PDYNAMO3_SCRATCH/.../addOns/pyFENEB).
 """
 import argparse

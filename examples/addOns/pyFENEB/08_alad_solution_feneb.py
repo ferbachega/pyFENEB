@@ -2,21 +2,21 @@
 # -*- coding: utf-8 -*-
 """Case 2 (ALAD in aqueous solution): FENEB with the same RCS (Cartesian x,y,z
 of the five Ramachandran atoms) and the same two protocols as case 1, on the
-solvated system built by FENEBALADSolutionBuild.py.
+solvated system built by 07_alad_solution_build.py.
 
-  --protocol default  EasyHybrid window defaults (FENEBALADVacuumDefault.py):
+  --protocol default  EasyHybrid window defaults (03_alad_vacuum_default.py):
                       FIRE, improved tangent, full projection, component RMS,
                       alignment on, no endpoint optimization.
-  --protocol paper    closest to the original formulation (FENEBALADVacuumPaper.py
+  --protocol paper    closest to the original formulation (05_alad_vacuum_paper.py
                       with --projection per_atom --step-rule code --tangent central
                       --align-images): endpoints optimized on the free-energy
                       surface first, paper optimizer, per-atom projection.
 
 Product structure: the vacuum C7ax frame (data/alad_vacuum/c7ax_frame.pkl) placed in
 the solvated system, water relaxed with the solute frozen. Reactant: the solvated
-C7eq system from FENEBALADSolutionBuild.py.
+C7eq system from 07_alad_solution_build.py.
 
-Usage: python FENEBALADSolution.py --protocol default --seed 1
+Usage: python 08_alad_solution_feneb.py --protocol default --seed 1
 Output: outPath/alad_solution_<protocol>_s<seed>/
 """
 import argparse
