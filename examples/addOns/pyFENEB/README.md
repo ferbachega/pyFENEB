@@ -1,5 +1,8 @@
 # pyFENEB examples
 
+For a step-by-step guide to each example, and to analysing the results in the
+EasyHybrid **FENEB Analysis** window, see [tutorials/README.md](tutorials/README.md).
+
 Examples of the FENEB add-on (`addOns.pyFENEB`). Each script is named `0X_name.py`
 and is listed in `__scripts__.yaml`, so the pDynamo test runner can run them. The
 header of each script documents the method, the parameters you can change and the
