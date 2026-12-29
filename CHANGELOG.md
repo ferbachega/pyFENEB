@@ -22,6 +22,7 @@ Effects in Free-Energy Nudged Elastic Bands" (submitted to J. Chem. Theory Compu
 - `install_pyfeneb.py`: `--link`, `--uninstall`, `--version`, default path from
   `$PDYNAMO3_HOME`, `INSTALLED` marker; `--check` is a short smoke test.
 - Continuous integration against the pDynamo3 `main` branch.
+- Step-by-step tutorials for the examples (`examples/addOns/pyFENEB/tutorials`).
 
 ### Changed
 - Default `forceTolerance` is 2.5 kcal mol-1 A-1 (atom_rms), as in the original
