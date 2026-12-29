@@ -1,0 +1,9 @@
+source leaprc.gaff2
+source leaprc.water.tip3p
+GLY = loadmol2 gly.mol2
+loadamberparams gly.frcmod
+s = loadpdb reac.pdb
+solvatebox s TIP3PBOX 14.0
+saveamberparm s box.prmtop box.inpcrd
+savepdb s box_leap.pdb
+quit

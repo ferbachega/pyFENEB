@@ -1,0 +1,11 @@
+source leaprc.gaff2
+source leaprc.water.tip3p
+loadamberparams mcl.frcmod
+MCL = loadmol2 mcl.mol2
+m = loadpdb mcl.pdb
+c = loadpdb cl.pdb
+s = combine { m c }
+solvatebox s TIP3PBOX 14.0 iso
+saveamberparm s sn2.prmtop sn2.inpcrd
+savepdb s sn2.pdb
+quit

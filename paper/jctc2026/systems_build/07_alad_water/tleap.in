@@ -1,0 +1,6 @@
+source leaprc.protein.ff14SB
+source leaprc.water.tip3p
+s = sequence { ACE ALA NME }
+solvatebox s TIP3PBOX 12.0 iso
+saveamberparm s alad.prmtop alad.inpcrd
+quit

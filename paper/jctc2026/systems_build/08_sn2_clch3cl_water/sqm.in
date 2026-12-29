@@ -1,0 +1,11 @@
+Run semi-empirical minimization
+ &qmmm
+    qm_theory='AM1', grms_tol=0.0005,
+ scfconv=1.d-10, ndiis_attempts=700,   qmcharge=0,
+ /
+   6    C1        0.0000        0.0000        0.0000 
+  17   CL1       -1.7800        0.0000        0.0000 
+   1    H1        0.3630        1.0270        0.0000 
+   1    H2        0.3630       -0.5130        0.8890 
+   1    H3        0.3630       -0.5140       -0.8890 
+

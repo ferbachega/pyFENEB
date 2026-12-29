@@ -1,0 +1,12 @@
+source leaprc.protein.ff14SB
+source leaprc.gaff2
+source leaprc.water.tip3p
+DHP = loadmol2 dhp.mol2
+loadamberparams dhp.frcmod
+s = loadpdb complex.pdb
+charge s
+solvateCap s TIP3PBOX {25.185 41.871 13.011} 26.0
+charge s
+saveamberparm s tim.prmtop tim.inpcrd
+savepdb s tim_leap.pdb
+quit
