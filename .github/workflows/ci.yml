@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Dependencies
-        run: python -m pip install --upgrade pip cython pyyaml numpy
+        run: python -m pip install --upgrade pip setuptools cython pyyaml numpy
       - name: Build pDynamo3
         run: |
           git clone --depth 1 https://github.com/pdynamo/pDynamo3 $RUNNER_TEMP/pDynamo3
