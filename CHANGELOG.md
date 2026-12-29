@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-29)
 
 The version used in the manuscript "Free-energy nudged elastic bands in pDynamo".
 
