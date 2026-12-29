@@ -1,0 +1,47 @@
+# Build pDynamo3 (GitHub main), install pyFENEB both ways and run the smoke tests.
+name: pDynamo3 compatibility
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"          # weekly, to catch changes in pDynamo3 main
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Dependencies
+        run: python -m pip install --upgrade pip cython pyyaml numpy
+      - name: Build pDynamo3
+        run: |
+          git clone --depth 1 https://github.com/pdynamo/pDynamo3 $RUNNER_TEMP/pDynamo3
+          cd $RUNNER_TEMP/pDynamo3/installation && python Install.py -f
+      - name: Option A (install into the pDynamo3 tree) and smoke test
+        run: |
+          export PDYNAMO3_HOME=$RUNNER_TEMP/pDynamo3
+          export PDYNAMO3_PARAMETERS=$PDYNAMO3_HOME/parameters
+          export PDYNAMO3_SCRATCH=$RUNNER_TEMP/scratch
+          export PYTHONPATH=$PDYNAMO3_HOME
+          mkdir -p $PDYNAMO3_SCRATCH
+          python install_pyfeneb.py --check
+          python install_pyfeneb.py --uninstall
+      - name: Option B (pip) and smoke test
+        run: |
+          export PDYNAMO3_HOME=$RUNNER_TEMP/pDynamo3
+          export PDYNAMO3_PARAMETERS=$PDYNAMO3_HOME/parameters
+          export PDYNAMO3_SCRATCH=$RUNNER_TEMP/scratch
+          export PYTHONPATH=$PDYNAMO3_HOME
+          python -m pip install .
+          cd examples/addOns/pyFENEB
+          python -u 01_cyclohexane_feneb.py --iterations 3
+          python -c "import pBabel, pyFENEB, pyFENEB.FENEBConvergence; print('pyFENEB', open('../../../VERSION').read().strip())"

@@ -1,0 +1,35 @@
+# pip installation of the pyFENEB package as a top-level module (`import pyFENEB`).
+# pDynamo3 itself is not installed by pip: it must be compiled and on PYTHONPATH
+# (see README.md). The alternative, install_pyfeneb.py, copies the package into
+# the pDynamo3 tree as `addOns.pyFENEB`.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyFENEB"
+dynamic = ["version"]
+description = "Free-energy nudged elastic band (FENEB) for pDynamo3"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.8"
+dependencies = ["numpy"]
+authors = [{ name = "José Fernando Bachega" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+[project.urls]
+Homepage = "https://github.com/ferbachega/pyFENEB"
+
+[tool.setuptools]
+package-dir = { "pyFENEB" = "addOns/pyFENEB" }
+packages = ["pyFENEB"]
+
+[tool.setuptools.package-data]
+pyFENEB = ["*.json"]
+
+[tool.setuptools.dynamic]
+version = { file = "VERSION" }

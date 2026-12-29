@@ -36,7 +36,10 @@ from pBabel            import AmberCrdFileReader, AmberTopologyFileReader
 from pCore             import Clone, Pickle, TextLogFileWriter
 from pMolecule.NBModel import NBModelFull
 
-from addOns.pyFENEB import FENEBCoordinate, FENEB_Optimize, PaperStepRule
+try:                                   # . installed into pDynamo3 (install_pyfeneb.py)
+    from addOns.pyFENEB import FENEBCoordinate, FENEB_Optimize, PaperStepRule
+except ImportError:                    # . pip install / PYTHONPATH to the clone
+    from pyFENEB import FENEBCoordinate, FENEB_Optimize, PaperStepRule
 
 from Definitions import dataPath, outPath
 

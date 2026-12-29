@@ -10,12 +10,9 @@ expected output.
 
 ## Before running
 
-The standard pDynamo on this machine is the EasyHybrid fork, `src/pdynamo3-eh`.
-Its environment script sets everything (`PDYNAMO3_HOME`, `PDYNAMO3_PARAMETERS`,
-`PDYNAMO3_SCRATCH`, `PYTHONPATH`) and is loaded by `~/.bashrc`. For another
-installation, source that installation's `installation/shellScripts/environment_bash.com`.
-
-Outside this machine, set the same variables by hand:
+The examples need a compiled pDynamo3 and its environment variables. Source the
+script that the pDynamo3 installation writes,
+`installation/shellScripts/environment_bash.com`, or set the variables by hand:
 
 ```bash
 export PDYNAMO3_HOME=/path/to/pDynamo3
@@ -36,7 +33,7 @@ The FENEB runs print one line per iteration to the terminal while they go on
 `output.log`. To silence the terminal, set `progress=False` in the script.
 
 Input files are read from `data/`. Generated files go to
-`$PDYNAMO3_SCRATCH/examples-3.1.2/addOns/pyFENEB/generatedFiles/<folder>/`
+`$PDYNAMO3_SCRATCH/examples-<pDynamo version>/addOns/pyFENEB/generatedFiles/<folder>/`
 (`outPath` in `Definitions.py`). Each script writes its own `output.log`.
 
 ## Scripts and run order
@@ -47,7 +44,7 @@ where a step says it reads an earlier output.
 
 | Order | Script | System | What it computes | Needs | Output folder | Approx. time |
 |---|---|---|---|---|---|---|
-| 01 | `01_cyclohexane_feneb.py` | cyclohexane, OPLS, vacuum | FENEB chair to twist-boat | `data/cyclohexane/` | `feneb/` | ~1 min (15 cores) |
+| 01 | `01_cyclohexane_feneb.py` | cyclohexane, OPLS, vacuum | FENEB chair to twist-boat, stopping rule and quality checks | `data/cyclohexane/` | `feneb/` | ~2 min (32 cores) |
 | 02 | `02_cyclohexane_harmonic_reference.py` | same | NEB and harmonic reference | nothing | `reference/` | minutes |
 | 03 | `03_alad_vacuum_default.py` | alanine dipeptide, AMBER, vacuum | FENEB with the EasyHybrid defaults | `data/alad_vacuum/` | `easyhybrid_default_s<seed>/` | ~2 min |
 | 04 | `04_alad_vacuum_barrier.py` | same | free-energy profile of run 03 | output of 03 (seed 1) | printed | seconds |
@@ -67,10 +64,19 @@ Script 08 is not validated, and one workstation cannot finish its protocol (see 
 Cyclohexane in vacuum, OPLS (`bookSmallExamples`). The band runs from the chair
 to the twist-boat; the barrier is the highest point of the free-energy profile.
 
-Expected with script 01 (default settings, several runs):
-- converges in 18 to 28 iterations (values from different runs of the same script);
-- barrier (image 9): 88.4 to 89.1 kJ/mol (documented value 88.5 ± 0.7 kJ/mol);
-- twist-boat: 60.2 to 60.6 kJ/mol.
+Expected with script 01 (27 images, aligned, 50 iterations; pDynamo3 3.1.2):
+- the stopping rule of `FENEBConvergence` (preset `standard`) is met at about
+  iteration 30, and all quality checks pass;
+- barrier (image 16): about 89.5 kJ/mol (21.4 kcal/mol);
+- twist-boat: about 59.8 kJ/mol (14.3 kcal/mol).
+
+The report is written to `feneb/convergence/convergence_report.txt`. The same
+analysis runs on any FENEB output folder:
+
+```bash
+python3 -m addOns.pyFENEB.FENEBConvergence <run folder>     # installed into pDynamo3
+python3 -m pyFENEB.FENEBConvergence <run folder>            # pip installation
+```
 
 Script 02 is only a reference. Its Baker saddle point is not a saddle with OPLS
 (0 imaginary modes, 123.5 kJ/mol above the chair), so do not use its numbers yet.
@@ -82,16 +88,21 @@ backbone dihedrals (phi, psi) as Cartesian restraints. The two relevant minima
 are C7eq (phi about -90, psi about 70) and C7ax (phi about 68, psi about -55).
 The profile goes from C7eq (reactant) to C7ax (product).
 
-- **03** (EasyHybrid defaults, seed 1, 100 iterations). Expected: the run does not
-  converge in 100 iterations, with a barrier of 8.80 kcal/mol at the last
-  iteration and 8.38 ± 0.68 kcal/mol as the mean of the last 20 (image 8).
+- **03** (EasyHybrid defaults: FIRE, aligned images, seed 1, 100 iterations).
+  Expected: barrier 8.80 kcal/mol at the last iteration and 8.38 kcal/mol as the
+  mean of the last 20 (image 8). `FENEBConvergence` (preset standard) finds a
+  first passing window with barrier 8.00 ± 0.13 kcal/mol and dA 0.81 ± 0.17
+  kcal/mol (original work: 8.0), and all quality checks pass; the last window
+  has R = 1.57 for the barrier, so the status is "converged earlier".
 - **04** reads the output of 03 and prints the profile statistics. Expected: the
-  same numbers as 03, 8.80 kcal/mol (last iteration) and 8.38 ± 0.20 kcal/mol
+  same numbers as 03, 8.80 kcal/mol (last iteration) and 8.38 ± 0.26 kcal/mol
   (profile over the last 20 iterations).
-- **05** (paper protocol, seed 1). Expected: it does not converge in 100
-  iterations, with a barrier of about
-  10.1 ± 2.1 kcal/mol over the last 20 iterations (image 7). Those values come from
-  an earlier run, so repeat it before comparing.
+- **05** (protocol of the original work, unaligned, seed 1). Expected: barrier
+  10.9 kcal/mol at the last iteration and 10.1 ± 2.1 kcal/mol over the last 20
+  (image 7). `FENEBConvergence` reports NOT CONVERGED, with quality warnings
+  (Q3a, Q4a, Q4c, Q5a, Q5b) and the alignment check P1 failing: without
+  superposition the Cartesian band drifts and lengthens. Compare with 03, or
+  rerun with `--align-images`.
 - **06** scans the (phi, psi) surface. Expected: the deepest cell is (4, 12),
   phi -90, psi 70, at -111.4 kJ/mol (C7eq, restraint off). The stored C7ax frame
   (`data/alad_vacuum/c7ax_frame.pkl`) is a real minimum that relaxes to phi 68.5,
@@ -122,5 +133,5 @@ The same molecule in a periodic 28 Å box of OPLS water.
   (max force, averaged force, displacement, free energies). The same lines go to
   `output.log`. To silence the terminal, set `progress=False` in the script.
 - Input files are read from `data/`. Generated files go to
-  `$PDYNAMO3_SCRATCH/examples-3.1.2/addOns/pyFENEB/generatedFiles/<folder>/`.
+  `$PDYNAMO3_SCRATCH/examples-<pDynamo version>/addOns/pyFENEB/generatedFiles/<folder>/`.
   Each script writes its own `output.log`.

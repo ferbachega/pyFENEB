@@ -32,7 +32,10 @@ from pMolecule  import RestraintEnergyModel, RestraintModel, RestraintMultipleTe
 from pScientific.RandomNumbers import NormalDeviateGenerator, RandomNumberGenerator
 from pSimulation import ConjugateGradientMinimize_SystemGeometry, LangevinDynamics_SystemGeometry
 
-from addOns.pyFENEB import FENEBCoordinate, FENEB_Optimize, FENEB_OptimizeEndpoint, MalbeccStepRule, PaperStepRule
+try:                                   # . installed into pDynamo3 (install_pyfeneb.py)
+    from addOns.pyFENEB import FENEBCoordinate, FENEB_Optimize, FENEB_OptimizeEndpoint, MalbeccStepRule, PaperStepRule
+except ImportError:                    # . pip install / PYTHONPATH to the clone
+    from pyFENEB import FENEBCoordinate, FENEB_Optimize, FENEB_OptimizeEndpoint, MalbeccStepRule, PaperStepRule
 
 from Definitions import dataPath, outPath
 

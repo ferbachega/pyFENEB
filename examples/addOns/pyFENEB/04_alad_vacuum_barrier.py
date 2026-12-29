@@ -19,7 +19,10 @@ Run after 03_alad_vacuum_default.py. Output: printed to the log only.
 import os
 
 import pBabel  # noqa: F401  (pBabel before pMolecule, as in the other examples)
-from addOns.pyFENEB import FENEBAnalysis as FA
+try:                                   # . installed into pDynamo3 (install_pyfeneb.py)
+    from addOns.pyFENEB import FENEBAnalysis as FA
+except ImportError:                    # . pip install / PYTHONPATH to the clone
+    from pyFENEB import FENEBAnalysis as FA
 
 from Definitions import outPath
 

@@ -1,0 +1,22 @@
+{
+ "calibration": "2026-12-28 v2: C1-C3 on 160 runs (9 systems; 7 of 117 stops off by more than 1 kcal/mol, 1 of 74 with aligned images); Q1-Q5 on 230 stops of 320 runs (flagged 44 of 45 biased stops and 11 of 20 scatter-only stops; false alarms 0 of 99 aligned and 18 of 46 unaligned good stops; segmentRatio 5)",
+ "notes": "Energies of Q1/Q3 in kT, distances of Q4a/Q5a in thermal widths sigma = sqrt(kT/2k): the limits scale with temperature and force constant. C1-C3 limits are the precision you ask for (kcal/mol). Q2, C1p and N are information. Edit this file to recalibrate; the 'calibration' text is written into every report.",
+ "presets": {
+  "standard":    {"window": 30, "rMax": 1.5,  "driftMax": 0.5, "epsMax": 0.5},
+  "exploratory": {"window": 30, "rMax": 1.5,  "driftMax": 0.5, "epsMax": 1.0},
+  "reference":   {"window": 40, "rMax": 1.5,  "driftMax": 0.5, "epsMax": 0.25},
+  "simplified":  {"window": 30, "rMax": null, "driftMax": 0.5, "epsMax": 0.5}
+ },
+ "quality": {
+  "endDepth": 0.5,
+  "minProduction": 2.5,
+  "step": 4.0,
+  "peakGain": 0.5,
+  "tsSpread": 2.0,
+  "overlap": 6.0,
+  "segmentRatio": 5.0,
+  "turn": 90.0,
+  "pathShift": 3.0,
+  "lengthChange": 0.05
+ }
+}

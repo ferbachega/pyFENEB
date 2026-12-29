@@ -35,7 +35,7 @@ OPLS_PARAMETER_SET = "bookSmallExamples"
 CYCLOHEXANE = Path(dataPath) / "cyclohexane"
 
 RING     = [0, 3, 6, 9, 12, 15]       # . ring carbons of the chair (indices in cyclohexane_chair.mol)
-NIMAGES  = 15                         # . images in the band (endpoints included)
+NIMAGES  = 27                         # . images in the band (endpoints included); 15 leaves steps > 4 kT on the barrier (check Q3a)
 
 
 def OutputDirectory(name):

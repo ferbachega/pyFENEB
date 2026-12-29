@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use pyFENEB, please cite the software and the original FENEB method."
+title: "pyFENEB: free-energy nudged elastic band for pDynamo3"
+version: 0.2.0
+license: GPL-3.0-or-later
+repository-code: "https://github.com/ferbachega/pyFENEB"
+authors:
+  - family-names: Bachega
+    given-names: José Fernando
+references:
+  - type: article
+    title: "Minimum Free Energy Pathways of Reactive Processes with Nudged Elastic Bands"
+    authors:
+      - family-names: Semelak
+        given-names: Jonathan A.
+      - family-names: Zeida
+        given-names: Ari
+      - family-names: Foglia
+        given-names: Nicolás
+      - family-names: Estrin
+        given-names: Darío A.
+    journal: "Journal of Chemical Theory and Computation"
+    volume: 19
+    issue: 18
+    start: 6273
+    end: 6293
+    year: 2023
+    doi: "10.1021/acs.jctc.3c00366"

@@ -57,7 +57,10 @@ from pBabel            import AmberCrdFileReader, AmberTopologyFileReader, Expor
 from pCore             import Clone, Pickle, TextLogFileWriter
 from pMolecule.NBModel import NBModelFull
 
-from addOns.pyFENEB import FENEBCoordinate, FENEB_Optimize, FENEB_OptimizeEndpoint, MalbeccStepRule, PaperStepRule
+try:                                   # . installed into pDynamo3 (install_pyfeneb.py)
+    from addOns.pyFENEB import FENEBCoordinate, FENEB_Optimize, FENEB_OptimizeEndpoint, MalbeccStepRule, PaperStepRule
+except ImportError:                    # . pip install / PYTHONPATH to the clone
+    from pyFENEB import FENEBCoordinate, FENEB_Optimize, FENEB_OptimizeEndpoint, MalbeccStepRule, PaperStepRule
 
 from Definitions import dataPath, outPath
 
@@ -192,7 +195,10 @@ if __name__ == "__main__":
             i, c.Dihedral(*PHI), c.Dihedral(*PSI), last[i], A[i], AStd[i]))
     # . |grad_perp A|max of every iteration in all three definitions, from the
     # . stored perpendicular forces (max over images), in kcal/(mol A).
-    from addOns.pyFENEB.FENEBOptimize import AtomGroups, PerAtomMaximum, PerAtomRMS
+    try:                                   # . installed into pDynamo3 (install_pyfeneb.py)
+        from addOns.pyFENEB.FENEBOptimize import AtomGroups, PerAtomMaximum, PerAtomRMS
+    except ImportError:                    # . pip install / PYTHONPATH to the clone
+        from pyFENEB.FENEBOptimize import AtomGroups, PerAtomMaximum, PerAtomRMS
     groups = AtomGroups([tether])
     definitions = { "atom_max"     : lambda f: PerAtomMaximum(f, groups),
                     "atom_rms"     : lambda f: PerAtomRMS(f, groups),
