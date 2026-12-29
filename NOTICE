@@ -2,13 +2,13 @@ Third-party input data
 ======================
 
 examples/addOns/pyFENEB/data/alad_vacuum/amber_tutorial/
-paper/jctc2026/systems_build/03_alad_vacuum/ (prmtop, rst7 and bandbuilder input)
+paper/feneb_convergence_2026/systems_build/03_alad_vacuum/ (prmtop, rst7 and bandbuilder input)
   AMBER input files (topology, coordinates, MD and FENEB input templates) for
   alanine dipeptide in vacuo. Derived from the FENEB tutorial of the MALBECC
   group (Semelak, Zeida, Foglia & Estrin; https://github.com/MALBECC/feneb).
   The upstream repository does not state a license. Its authors authorized the
-  redistribution of these files with pyFENEB and with the data of the JCTC 2026
-  paper (paper/jctc2026).
+  redistribution of these files with pyFENEB and with the data of the 2026 FENEB
+  convergence paper (paper/feneb_convergence_2026).
 
 All other files in this repository were written for pyFENEB and are covered by
 the license in LICENSE (GPL-3.0-or-later).

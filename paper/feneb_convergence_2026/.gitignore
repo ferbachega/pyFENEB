@@ -4,7 +4,7 @@
 /systems/
 /runs/
 /runs.txt*
-# large build files (in FENEB_JCTC2026_systems.zip)
+# large build files (in FENEB_convergence_2026_systems.zip)
 /systems_build/07_alad_water/alad.prmtop
 /systems_build/08_sn2_clch3cl_water/sn2.pdb
 /systems_build/08_sn2_clch3cl_water/sn2.prmtop

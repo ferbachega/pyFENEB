@@ -1,7 +1,7 @@
 #!/bin/bash
 # Job array template for make_campaign.py --slurm. One task = one FENEB run (one line of the commands file).
 # Edit partition, account, time and the environment below; cpus = number of images of the largest run.
-#SBATCH --job-name=feneb_jctc2026
+#SBATCH --job-name=feneb_conv2026
 #SBATCH --array=0-__N__
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

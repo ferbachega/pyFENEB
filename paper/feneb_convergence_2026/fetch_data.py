@@ -1,10 +1,10 @@
-"""Download the data of the JCTC 2026 FENEB paper from Zenodo and unpack it here.
+"""Download the data of the 2026 FENEB convergence paper from Zenodo and unpack it here.
 
     python3 fetch_data.py [--only systems|analysis] [--from DIR]
 
-FENEB_JCTC2026_systems.zip  -> systems/ (14 systems: system.pkl, initial band, protocol.json) and
+FENEB_convergence_2026_systems.zip  -> systems/ (14 systems: system.pkl, initial band, protocol.json) and
                                sources/ (large topology and structure files of the system builds)
-FENEB_JCTC2026_analysis.zip -> archive/ (the article's analysis archive: histories, umbrella and BAR
+FENEB_convergence_2026_analysis.zip -> archive/ (the article's analysis archive: histories, umbrella and BAR
                                estimates, analysis scripts, rebuild.sh)
 
 The record and the checksums are in data.json. --from DIR uses zip files already downloaded to DIR.

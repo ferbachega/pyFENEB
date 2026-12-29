@@ -1,4 +1,4 @@
-"""Write the commands that repeat the FENEB calculations of the JCTC 2026 paper.
+"""Write the commands that repeat the FENEB calculations of the 2026 FENEB convergence paper.
 
     python3 make_campaign.py [--group PREFIX] [--system NAME] [--tag REGEX] [--systems DIR] [--out runs.txt]
                              [--slurm TEMPLATE]

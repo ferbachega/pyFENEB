@@ -1,4 +1,4 @@
-"""Export the FENEB systems of the JCTC 2026 paper into the layout read by run_feneb.py.
+"""Export the FENEB systems of the 2026 FENEB convergence paper into the layout read by run_feneb.py.
 
 This is the script that produced the "systems" archive deposited with the paper. It is kept
 for transparency; users download the archive (fetch_data.py) instead of running it.

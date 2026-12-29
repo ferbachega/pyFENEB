@@ -1,8 +1,8 @@
-# Reproducing the JCTC 2026 FENEB paper
+# Reproducing the 2026 FENEB convergence paper
 
 J. F. Bachega, M. Klein, V. H. Carvalho-Silva, J. A. Semelak, N. J. DeYonker, D. A. Estrin, M. J. Field.
-*Assessing Convergence and Restraint Effects in Free-Energy Nudged Elastic Bands.* Submitted to
-J. Chem. Theory Comput. (2026).
+*Assessing Convergence and Restraint Effects in Free-Energy Nudged Elastic Bands.* Manuscript
+submitted for publication (2026).
 
 This folder holds the scripts and the small inputs. The pickled systems, initial bands and archived
 results are in the Zenodo dataset ([10.5281/zenodo.25746045](https://doi.org/10.5281/zenodo.25746045)).

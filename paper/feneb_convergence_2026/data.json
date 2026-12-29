@@ -2,11 +2,11 @@
  "doi": "10.5281/zenodo.25746045",
  "record": "25746045",
  "files": {
-  "FENEB_JCTC2026_systems.zip": {
+  "FENEB_convergence_2026_systems.zip": {
    "sha256": "1a9504a232269ed9be92ac1b54a5b664dc993fdd772075705480f3c7c34b29bf",
    "extract": "."
   },
-  "FENEB_JCTC2026_analysis.zip": {
+  "FENEB_convergence_2026_analysis.zip": {
    "sha256": "b002dd1249ba185bda59dadf7a53faa7ceec89f11036229f00d18e2f3194796c",
    "extract": "archive"
   }

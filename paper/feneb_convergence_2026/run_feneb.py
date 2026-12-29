@@ -1,4 +1,4 @@
-"""Run one FENEB calculation of the JCTC 2026 paper with pDynamo3 + pyFENEB only.
+"""Run one FENEB calculation of the 2026 FENEB convergence paper with pDynamo3 + pyFENEB only.
 
     python3 run_feneb.py <system folder> [--out DIR] [--align 0|1] [--production STEPS]
                          [--equilibration STEPS] [--iterations N] [--seed N] [--processes N]
