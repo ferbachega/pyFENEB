@@ -2,9 +2,12 @@
 
 ## 0.2.0 (2026-12-29)
 
-The version used in the manuscript "Free-energy nudged elastic bands in pDynamo".
+The release that accompanies the manuscript "Assessing Convergence and Restraint
+Effects in Free-Energy Nudged Elastic Bands" (submitted to J. Chem. Theory Comput.).
 
 ### Added
+- `paper/jctc2026`: scripts, inputs and campaign design to reproduce that paper
+  (`run_feneb.py`, `make_campaign.py`, `fetch_data.py` for the Zenodo dataset).
 - `FENEBConvergence`: stopping rule on the barrier and the reaction free energy
   (window of 30 iterations; R <= 1.5, |drift| <= 0.5 kcal/mol per 10 iterations,
   eps <= 0.5 kcal/mol), quality checks Q1-Q5 and configuration checks, text and

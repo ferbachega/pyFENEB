@@ -139,8 +139,9 @@ If you use pyFENEB, please cite the original method and this implementation
 - J. A. Semelak, A. Zeida, N. Foglia, D. A. Estrin. Minimum free energy pathways
   of reactive processes with nudged elastic bands. *J. Chem. Theory Comput.*
   2023, 19, 6273–6293. doi:10.1021/acs.jctc.3c00366
-- J. F. Bachega *et al.* Free-energy nudged elastic bands in pDynamo: assessing
-  convergence and interpreting restrained free-energy profiles (in preparation).
+- J. F. Bachega, M. Klein, V. H. Carvalho-Silva, J. A. Semelak, N. J. DeYonker, D. A. Estrin, M. J. Field. Assessing Convergence and Restraint Effects in Free-Energy Nudged Elastic Bands.
+  Submitted to *J. Chem. Theory Comput.* (2026). The scripts and inputs that
+  reproduce that paper are in [`paper/jctc2026`](paper/jctc2026/README.md).
 
 ## License
 

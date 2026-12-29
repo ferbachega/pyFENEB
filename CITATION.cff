@@ -26,3 +26,23 @@ references:
     end: 6293
     year: 2023
     doi: "10.1021/acs.jctc.3c00366"
+  - type: article
+    title: "Assessing Convergence and Restraint Effects in Free-Energy Nudged Elastic Bands"
+    authors:
+      - family-names: Bachega
+        given-names: José Fernando
+      - family-names: Klein
+        given-names: Mariana
+      - family-names: Carvalho-Silva
+        given-names: Valter H.
+      - family-names: Semelak
+        given-names: Jonathan A.
+      - family-names: DeYonker
+        given-names: Nathan J.
+      - family-names: Estrin
+        given-names: Darío A.
+      - family-names: Field
+        given-names: Martin J.
+    journal: "Journal of Chemical Theory and Computation"
+    year: 2026
+    notes: "Submitted"
