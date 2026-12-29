@@ -74,6 +74,10 @@ def LoadResume(restartPath):
         "spacingTolerance": spacingTolerance, "spacingIterations": spacingIterations,
         "convergenceWindow": convergenceWindow, "profileAveragingIterations": profileAveragingIterations,
         "alignImages": True in settings[20:], "projection": "per_atom" if "per_atom" in settings[20:] else "full" }
+    if "retain_rt" in settings[20:]:
+        options["removeRotationTranslation"] = False
+    if "mixed_spacing" in settings[20:]:
+        options["spacingMode"] = "full" if options["projection"] == "per_atom" else "per_atom"
     history = checkpoint.get("history", [])
     info = { "iteration": checkpoint["iteration"], "nextIteration": checkpoint["iteration"] + 1,
              "numberOfImages": len(checkpoint["images"]), "optimizer": optimizer, "temperature": temperature,
@@ -100,7 +104,7 @@ def _SampleImageJob(job):
     (image, imageSystem, coordinates, referenceVector,
      equilibrationSteps, productionSteps, timeStep, temperature, collisionFrequency,
      restraintTrajectoryPaths, restraintTrajectoryFrequency,
-     geometryTrajectoryPaths, geometryTrajectoryFrequency, workerSetup, seed, iteration, velocities) = job
+     geometryTrajectoryPaths, geometryTrajectoryFrequency, workerSetup, seed, iteration, velocities, removeRotationTranslation) = job
     if workerSetup is not None:
         workerSetup(imageSystem, image)
     imageSystem.scratch.velocities = velocities
@@ -109,6 +113,7 @@ def _SampleImageJob(job):
                               equilibrationSteps=equilibrationSteps,
                                productionSteps=productionSteps, timeStep=timeStep,
                                temperature=temperature, collisionFrequency=collisionFrequency,
+                               removeRotationTranslation=removeRotationTranslation,
                                normalDeviateGenerator=_Generator(seed, 0, iteration, image),
                                log=None, restraintTrajectoryPaths=restraintTrajectoryPaths,
                                restraintTrajectoryFrequency=restraintTrajectoryFrequency,
@@ -195,8 +200,10 @@ def _ForceNorm(metric, coordinates):
 
 
 def PaperStepLength(metric, rule=PaperStepRule):
+    # MALBECC opt.f90 selects the upper interval at each exact threshold.
+    inclusive = isinstance(rule, tuple) and rule == MalbeccStepRule
     for threshold, step in rule:
-        if metric > threshold:
+        if metric > threshold or (inclusive and metric == threshold):
             return step
     return rule[-1][1]
 
@@ -216,7 +223,7 @@ def FENEB_OptimizeEndpoint(system, coordinates, reference, startCoordinates=None
                             equilibrationSteps=5000, productionSteps=5000, timeStep=0.001,
                             temperature=300.0, collisionFrequency=5.0, forceTolerance=2.5 * _KCAL,
                             stepRule=PaperStepRule, log=logFile, seed=None, endpointIndex=0, forceMetric="atom_rms",
-                            progress=False):
+                            progress=False, removeRotationTranslation=True):
     """Free-energy minimization of one band extreme, Semelak et al. 2023
     section 2.2.2: restrained MD at `reference`, mean <q> and gradient
     grad A(<q>) = -2k(<q> - q_ref) (pDynamo E = k dx^2), then
@@ -248,6 +255,7 @@ def FENEB_OptimizeEndpoint(system, coordinates, reference, startCoordinates=None
             sampled = SampleImage(work, coordinates, z, equilibrationSteps=equilibrationSteps,
                                productionSteps=productionSteps, timeStep=timeStep, temperature=temperature,
                                collisionFrequency=collisionFrequency, log=None,
+                               removeRotationTranslation=removeRotationTranslation,
                                normalDeviateGenerator=_Generator(seed, 1, iteration, endpointIndex))
         except Exception as error:
             raise RuntimeError(f"FENEB endpoint {endpointIndex}, iteration {iteration}: {error}") from error
@@ -340,7 +348,7 @@ def _WriteBandTrajectory(path, carrierSystem, imageSystems):
 def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, maxIterations=200,
                     equilibrationSteps=2000, productionSteps=5000, timeStep=0.001,
                     temperature=300.0, collisionFrequency=25.0,
-                    springForceConstant=10.0, forceTolerance=2.0,
+                    springForceConstant=10.0, forceTolerance=2.5 * _KCAL,  # kJ/mol/A = 2.5 kcal/mol/A (original formulation)
                     fixedTerminalImages=True, restartFile=_DefaultRestartFile,
                     trajectoryDirectory=None, writeTrajectoriesEveryIteration=False,
                     ptResFrequency=1, ptGeoFrequency=100, writeGeometryTrajectory=True,
@@ -350,7 +358,8 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
                     optimizer="fire", stepRule=PaperStepRule,
                     log=logFile, seed=None, forceMetric=None, resumeFrom=None,
                     spacingTolerance=0.0001, spacingIterations=1000, alignImages=False,
-                    projection="full", progress=False):
+                    projection="full", progress=False, spacingMode=None,
+                    removeRotationTranslation=True):
     """Optimize a FENEB band.
 
     system          -- a pMolecule.System with its MM/QC/NB model(s) already
@@ -513,6 +522,11 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
                   per-atom spring loop (step 0.001 per cycle;
                   spacingTolerance/spacingIterations as its maxdist/nscycle,
                   e.g. 0.001 and 50000).
+    removeRotationTranslation -- Forward the pDynamo rigid-body removal flag to
+                  equilibration and production. Default True preserves legacy runs.
+                  Set False to sample absolute Cartesian tethers without RT projection.
+    spacingMode -- Optional paper-mode spacing operator ("full" or "per_atom").
+                  Defaults to projection for compatibility.
     progress   -- True prints one line per iteration (max force, averaged force,
                   displacement, free energies) to the terminal while the run
                   goes on. The same lines are always written to the log.
@@ -522,7 +536,8 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
                   (the variant of the paper's Fig. S1). Removes the rigid-body
                   drift of a laboratory-frame Cartesian band, which grows when
                   the images have independent noise. Isolated systems only
-                  (no periodic box); no effect without a MultipleTether coordinate.
+                  (no periodic box or fixed atoms). Requires a MultipleTether
+                  coordinate to have an effect.
     seed -- master seed for independent per-image and per-iteration MD streams.
     forceMetric -- atom_rms (paper default), component_rms (FIRE default), or atom_max.
     resumeFrom -- checkpoint path. maxIterations counts additional iterations.
@@ -537,6 +552,12 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
         raise ValueError("Spacing tolerance and iteration limit must be positive.")
     if maxIterations < 1:
         raise ValueError("maxIterations must be positive.")
+    if alignImages:
+        if getattr(system, "symmetry", None) is not None:
+            raise ValueError("alignImages rotates whole structures and is only valid without a periodic box.")
+        free = getattr(system, "freeAtoms", None)
+        if free is not None and len(free) < len(system.atoms):
+            raise ValueError("alignImages rotates whole structures, including fixed atoms. Set alignImages=False.")
     defaultTangent = tangent is None
     if defaultTangent:
         tangent = "bisector" if optimizer == "paper" else "improved"
@@ -561,7 +582,11 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
         raise ValueError("optimizer must be 'fire' or 'paper'.")
     if projection not in ("full", "per_atom"):
         raise ValueError("projection must be 'full' or 'per_atom'.")
-    if projection == "per_atom":
+    if spacingMode is None:
+        spacingMode = projection
+    elif spacingMode not in ("full", "per_atom") or optimizer != "paper":
+        raise ValueError("spacingMode requires optimizer='paper' and 'full' or 'per_atom'.")
+    if "per_atom" in (projection, spacingMode):
         if optimizer != "paper":
             raise ValueError("projection='per_atom' is implemented for optimizer='paper' only.")
         if any(c.dimension == 1 for c in coordinates):
@@ -590,8 +615,6 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
                 imageSystems[image].coordinates3 = Clone(coordinates3)
 
     tetherSlices = _TetherSlices(coordinates) if alignImages else None
-    if alignImages and getattr(system, "symmetry", None) is not None:
-        raise ValueError("alignImages rotates whole structures and is only valid without a periodic box.")
     if tetherSlices is not None and not checkpoint:
         for image in range(1, band.numberOfImages):
             _AlignImage(image, band.images[0], tetherSlices, band, imageSystem=imageSystems[image])
@@ -635,6 +658,10 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
                 springForceConstant, fireSettings, stepRule, spacingTolerance, spacingIterations,
                 convergenceWindow, profileAveragingIterations) + ((True,) if alignImages else ()) \
                + (("per_atom",) if projection == "per_atom" else ())
+    if not removeRotationTranslation:
+        settings += ("retain_rt",)
+    if spacingMode != projection:
+        settings += ("mixed_spacing",)
     if "settings" in checkpoint and checkpoint["settings"] != settings:
         raise ValueError("Incompatible band or optimizer settings in checkpoint.")
     fireStates = checkpoint.get("fireStates", fireStates)
@@ -649,7 +676,12 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
         open(historyPath, "w").close()
         FENEBAnalysis.AppendHistory(historyPath, {
             "type": "header", "optimizer": optimizer, "tangent": tangent, "bandScheme": bandScheme, "forceMetric": forceMetric,
-            "projection": projection, "temperature": temperature, "seed": str(seed), "forceTolerance": forceTolerance,
+            "projection": projection, "spacingMode": spacingMode if optimizer == "paper" else None,
+            "stepRule": stepRule if optimizer == "paper" else None, "alignImages": alignImages,
+            "collisionFrequency": collisionFrequency, "temperature": temperature, "seed": str(seed), "forceTolerance": forceTolerance,
+            "removeRotationTranslation": removeRotationTranslation,
+            "spacingIterations": spacingIterations, "spacingTolerance": spacingTolerance,
+            "atomIndices": [ c.atomIndices for c in coordinates ],
             "numberOfImages": band.numberOfImages, "dimension": band.dimension, "springForceConstant": springForceConstant,
             "labels": [ c.label for c in coordinates ], "dimensions": [ c.dimension for c in coordinates ],
             "forceConstants": _forceConstants, "periods": [ (p if p else 0.0) for p in FlattenPeriods(coordinates) ],
@@ -710,7 +742,7 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
                 jobs.append((image, imageSystems[image], coordinates, band.images[image],
                              equilibrationSteps, productionSteps, timeStep, temperature, collisionFrequency,
                              restraintTrajectoryPaths, ptResFrequency,
-                             geometryTrajectoryPaths, ptGeoFrequency, workerSetup, seed, iteration, velocities[image]))
+                             geometryTrajectoryPaths, ptGeoFrequency, workerSetup, seed, iteration, velocities[image], removeRotationTranslation))
 
             # . Every image's job above only reads `band.images`/`distances`
             # . as they stood BEFORE this iteration's sampling -- so running
@@ -781,7 +813,7 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
                     iterationReport["alignment"] = max(
                         _AlignImage(i, band.images[0], tetherSlices, band, imageSystem=imageSystems[i])
                         for i in range(1, band.numberOfImages))
-                if projection == "per_atom":
+                if spacingMode == "per_atom":
                     spacing = band.RelaxSpacingPerAtom(groups, tolerance=spacingTolerance,
                                                        maximumIterations=spacingIterations, tangent=tangent)
                 else:
@@ -855,7 +887,7 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
                 averagedForce = max(
                     norm(numpy.mean([ h["imageForces"][i] for h in recent ], axis=0))
                     for i in activeImages) if activeImages else 0.0
-            if displacementTolerance is not None and len(history) > W:
+            if len(history) > W:
                 previous = history[-W - 1]["bandImages"]
                 displacement = max(
                     float(numpy.sqrt(numpy.mean(band._Diff(band.images[i], previous[i]) ** 2)))
@@ -863,7 +895,7 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
             iterationReport["averagedForce"] = averagedForce
             iterationReport["displacement"]  = displacement
 
-            if LogFileActive(log):
+            if progress or LogFileActive(log):
                 line = "FENEB iteration {:d}: max image force = {:.4f}, noise = {:.4f}, band length = {:.4f}".format(
                     iteration, rmsForce, iterationReport["noise"], iterationReport["bandLength"])
                 if W > 1 and averagedForce is not None:
@@ -881,7 +913,8 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
                                                                        max(iterationReport["fireTimeSteps"]))
                 if freeEnergies is not None:
                     line += ", max A = {:.2f}, A(end) = {:.2f}".format(float(numpy.max(freeEnergies)), float(freeEnergies[-1]))
-                log.Paragraph(line)
+                if LogFileActive(log):
+                    log.Paragraph(line)
             if progress:
                 # . Live view on the terminal (flushed at once); the log file is unchanged.
                 print(line, flush=True)
@@ -896,7 +929,7 @@ def FENEB_Optimize(system, coordinates, initialImages, initialCoordinates=None, 
             convergedBy = None
             if averagedForce is not None and averagedForce <= forceTolerance:
                 convergedBy = "force"
-            elif displacement is not None and displacement <= displacementTolerance:
+            elif displacementTolerance is not None and displacement is not None and displacement <= displacementTolerance:
                 convergedBy = "displacement"
             if optimizer == "paper" and not spacing["converged"]:
                 if LogFileActive(log):

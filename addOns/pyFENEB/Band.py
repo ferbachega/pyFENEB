@@ -147,8 +147,8 @@ class FENEBBand:
                 v = A[g] + B[g]
             else:
                 nA, nB = numpy.linalg.norm(A[g]), numpy.linalg.norm(B[g])
-                uA = A[g] / nA if nA > 1.0e-5 else numpy.zeros(len(g))
-                uB = B[g] / nB if nB > 1.0e-5 else numpy.zeros(len(g))
+                uA = A[g] / nA if nA >= 1.0e-5 else numpy.zeros(len(g))
+                uB = B[g] / nB if nB >= 1.0e-5 else numpy.zeros(len(g))
                 if tangent == "improved" and values is not None:
                     v0, v1, v2 = values[image - 1], values[image], values[image + 1]
                     if v2 > v1 > v0:
@@ -161,7 +161,7 @@ class FENEBBand:
                 else:
                     v = uA + uB
             norm = numpy.linalg.norm(v)
-            t[g] = v / norm if norm > 1.0e-5 else 0.0
+            t[g] = v / norm if norm >= 1.0e-5 else 0.0
         return t
 
     def PerAtomPerpendicular(self, image, force, groups, tangent="central", values=None):

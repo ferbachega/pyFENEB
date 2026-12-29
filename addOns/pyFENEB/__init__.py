@@ -25,5 +25,7 @@ from .FIREOptimizer     import FIREOptimizer, FIREState
 from .ImageSampler      import SampleImage
 from .FENEBOptimize     import AutomaticFIREOptions, FENEB_Optimize, FENEB_OptimizeEndpoint, LoadResume, MalbeccStepRule, PaperStepRule
 
-__all__ = [ "FENEBCoordinate", "FENEBBand", "FIREOptimizer", "FIREState",
+from .Protocols import FENEBProtocol
+
+__all__ = [ "FENEBProtocol", "FENEBCoordinate", "FENEBBand", "FIREOptimizer", "FIREState",
             "SampleImage", "FENEB_Optimize", "AutomaticFIREOptions", "FENEB_OptimizeEndpoint", "MalbeccStepRule", "PaperStepRule" ]

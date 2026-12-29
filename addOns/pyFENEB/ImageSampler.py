@@ -77,7 +77,8 @@ def SampleImage(system, coordinates, referenceVector, equilibrationSteps=2000,
                  productionSteps=5000, timeStep=0.001, temperature=300.0,
                  collisionFrequency=25.0, normalDeviateGenerator=None, log=None,
                  restraintTrajectoryPaths=None, restraintTrajectoryFrequency=1,
-                 geometryTrajectoryPaths=None, geometryTrajectoryFrequency=100):
+                 geometryTrajectoryPaths=None, geometryTrajectoryFrequency=100,
+                removeRotationTranslation=True):
     """Move each coordinate's restraint target (on `system`) to
     `referenceVector`, equilibrate, then sample.
 
@@ -108,6 +109,9 @@ def SampleImage(system, coordinates, referenceVector, equilibrationSteps=2000,
     production step regardless of these frequencies (statistically
     required); they only throttle how much gets written to disk.
 
+    removeRotationTranslation is forwarded to both MD segments. False retains
+    rigid-body degrees of freedom when using laboratory-frame restraints.
+
     Only the Langevin integrator is used (matching pDynamo3's own PMF
     example); a velocity-Verlet option would need separate handling since
     its MD driver uses a differently-named temperature keyword
@@ -117,7 +121,8 @@ def SampleImage(system, coordinates, referenceVector, equilibrationSteps=2000,
     for coordinate, slice_ in zip(coordinates, FlattenCoordinateDimensions(coordinates)):
         coordinate.SetReference(system, referenceVector[slice_])
 
-    commonOptions = dict(collisionFrequency=collisionFrequency, logFrequency=1000,
+    commonOptions = dict(removeRotationTranslation=removeRotationTranslation,
+                          collisionFrequency=collisionFrequency, logFrequency=1000,
                           temperature=temperature, timeStep=timeStep, log=log,
                           normalDeviateGenerator=normalDeviateGenerator)
 

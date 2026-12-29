@@ -226,13 +226,17 @@ def StandardError(series):
     return float(numpy.sqrt(x.var(ddof=1) * AutocorrelationTime(x) / len(x)))
 
 
-def BlockBootstrap(values, statistic=numpy.mean, repeats=1000, seed=0, axis0=True):
+def BlockBootstrap(values, statistic=numpy.mean, repeats=1000, seed=0, axis0=True, blockLength=None):
     """Moving-block bootstrap of `values` (iterations on axis 0). Returns the (repeats, ...) array of statistics."""
     x = numpy.asarray(values, dtype=float)
     n = len(x)
     rng = numpy.random.default_rng(seed)
-    tau = max(AutocorrelationTime(x.reshape(n, -1)[:, 0]) if x.ndim > 1 else AutocorrelationTime(x), 1.0)
-    block = int(min(max(round(2 * tau), 1), n))
+    if blockLength is None:
+        tau = max(AutocorrelationTime(column) for column in x.reshape(n, -1).T)
+        blockLength = min(n, round(2 * tau))
+    if not isinstance(blockLength, (int, numpy.integer)) or not 1 <= blockLength <= n:
+        raise ValueError("blockLength must be an integer between 1 and the sample count.")
+    block = blockLength
     starts_max = n - block + 1
     out = []
     for _ in range(repeats):
@@ -244,7 +248,7 @@ def BlockBootstrap(values, statistic=numpy.mean, repeats=1000, seed=0, axis0=Tru
     return numpy.array(out)
 
 
-def ProfileStatistics(run, first=None, last=None, repeats=1000, seed=0):
+def ProfileStatistics(run, first=None, last=None, repeats=1000, seed=0, blockLength=None):
     """Mean free-energy profile over iterations first..last with uncertainty.
 
     Returns a dict (energies in kJ/mol): iterations, s, A (mean profile, referenced
@@ -252,7 +256,10 @@ def ProfileStatistics(run, first=None, last=None, repeats=1000, seed=0):
     standard error), ALow/AHigh (95% block-bootstrap interval), barrier,
     reaction (A[-1]-A[0]) each with mean, se, low, high, the image of the
     maximum, tau (autocorrelation time of the barrier series) and
-    effectiveSamples.
+    effectiveSamples and blockLength. By default the block length is twice
+    the autocorrelation time of the iteration maxima, rounded and capped at
+    half the window to retain at least two blocks. Windows below four
+    iterations have no bootstrap estimate.
     """
     iterations, S, A = run.ProfileMatrix(first, last)
     if len(iterations) == 0: return None
@@ -261,7 +268,15 @@ def ProfileStatistics(run, first=None, last=None, repeats=1000, seed=0):
     reactionSeries = A[:, -1]
     mean = A.mean(axis=0)
     tau  = AutocorrelationTime(barrierSeries)
-    boot = BlockBootstrap(A, repeats=repeats, seed=seed) if len(iterations) >= 4 else None
+    # The first column is identically zero after referencing. Use the barrier
+    # series for the block length and resample complete profiles together.
+    boot = None
+    if len(iterations) >= 4:
+        if blockLength is None:
+            blockLength = min(len(iterations) // 2, round(2 * tau))
+        if blockLength >= len(iterations):
+            raise ValueError("A bootstrap block must be shorter than the profile window.")
+        boot = BlockBootstrap(A, repeats=repeats, seed=seed, blockLength=blockLength)
     low, high = (numpy.percentile(boot, [2.5, 97.5], axis=0) if boot is not None else (mean, mean))
 
     def summarize(series, statistic):
@@ -276,7 +291,7 @@ def ProfileStatistics(run, first=None, last=None, repeats=1000, seed=0):
              "ALow": low, "AHigh": high,
              "barrier": summarize(barrierSeries, numpy.max), "reaction": summarize(reactionSeries, lambda m: m[-1] if m.ndim else m),
              "barrierImage": int(numpy.argmax(mean)), "barrierSeries": barrierSeries,
-             "tau": tau, "effectiveSamples": float(len(iterations) / tau) }
+             "blockLength": blockLength if boot is not None else None, "tau": tau, "effectiveSamples": float(len(iterations) / tau) }
 
 
 def _Slope(x, y):
