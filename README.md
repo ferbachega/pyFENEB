@@ -141,7 +141,10 @@ If you use pyFENEB, please cite the original method and this implementation
   2023, 19, 6273–6293. doi:10.1021/acs.jctc.3c00366
 - J. F. Bachega, M. Klein, V. H. Carvalho-Silva, J. A. Semelak, N. J. DeYonker, D. A. Estrin, M. J. Field. Assessing Convergence and Restraint Effects in Free-Energy Nudged Elastic Bands.
   Submitted to *J. Chem. Theory Comput.* (2026). The scripts and inputs that
-  reproduce that paper are in [`paper/jctc2026`](paper/jctc2026/README.md).
+  reproduce that paper are in [`paper/jctc2026`](paper/jctc2026/README.md);
+  data at doi:10.5281/zenodo.25746045.
+- J. F. Bachega. pyFENEB: free-energy nudged elastic band for pDynamo3,
+  version 0.2.0 (2026). doi:10.5281/zenodo.25746049
 
 ## License
 

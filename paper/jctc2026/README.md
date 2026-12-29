@@ -5,7 +5,7 @@ J. F. Bachega, M. Klein, V. H. Carvalho-Silva, J. A. Semelak, N. J. DeYonker, D.
 J. Chem. Theory Comput. (2026).
 
 This folder holds the scripts and the small inputs. The pickled systems, initial bands and archived
-results are in the Zenodo dataset (DOI in `data.json`, 10.5281/zenodo.PENDING until it is published).
+results are in the Zenodo dataset ([10.5281/zenodo.25746045](https://doi.org/10.5281/zenodo.25746045)).
 `fetch_data.py` downloads them and checks their SHA-256 sums before it unpacks them.
 
     python3 fetch_data.py          # systems/, systems_build/ (large files), archive/

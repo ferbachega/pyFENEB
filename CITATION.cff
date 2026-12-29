@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use pyFENEB, please cite the software and the original FENEB method."
 title: "pyFENEB: free-energy nudged elastic band for pDynamo3"
 version: 0.2.0
+doi: "10.5281/zenodo.25746049"
+date-released: 2026-12-29
 license: GPL-3.0-or-later
 repository-code: "https://github.com/ferbachega/pyFENEB"
 authors:
